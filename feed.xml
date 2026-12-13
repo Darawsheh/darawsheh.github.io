@@ -6,6 +6,13 @@
     <description>Practical articles on software architecture, enterprise .NET, secure systems, and maintainable software design.</description>
     <language>en</language>
     <item>
+      <title>NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server</title>
+      <link>https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/</link>
+      <guid isPermaLink="true">https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/</guid>
+      <pubDate>Sun, 13 Dec 2026 12:12:35 GMT</pubDate>
+      <description>Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.</description>
+    </item>
+    <item>
       <title>SQL Server Views Don&#39;t Cache Data — So When Are They Actually Faster?</title>
       <link>https://darawsheh.github.io/articles/sql-server-views-dont-cache-data/</link>
       <guid isPermaLink="true">https://darawsheh.github.io/articles/sql-server-views-dont-cache-data/</guid>

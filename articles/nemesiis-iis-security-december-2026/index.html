@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server | Islam Darawsheh</title>
+  <meta name="description" content="Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.">
+  <meta name="author" content="Islam Darawsheh">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://giscus.app https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/">
+  <link rel="alternate" type="application/rss+xml" title="Islam Darawsheh Articles" href="/feed.xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Islam Darawsheh">
+  <meta property="og:title" content="NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server">
+  <meta property="og:description" content="Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.">
+  <meta property="og:url" content="https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/">
+  <meta property="og:image" content="https://darawsheh.github.io/assets/og/nemesiis-iis-security-december-2026.svg">
+  <meta property="og:image:alt" content="NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <meta property="article:author" content="Islam Darawsheh">
+  <meta property="article:tag" content=".NET">
+  <meta property="article:tag" content="ASP.NET">
+  <meta property="article:tag" content="IIS">
+  <meta property="article:tag" content="Security">
+  <meta property="article:tag" content="Windows Server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server">
+  <meta name="twitter:description" content="Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.">
+  <meta name="twitter:image" content="https://darawsheh.github.io/assets/og/nemesiis-iis-security-december-2026.svg">
+  <meta name="twitter:image:alt" content="NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server",
+  "description": "Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@id": "https://darawsheh.github.io/islam-darawsheh/#person",
+    "@type": "Person",
+    "name": "Islam Darawsheh",
+    "url": "https://darawsheh.github.io/islam-darawsheh/",
+    "sameAs": [
+      "https://github.com/Darawsheh",
+      "https://www.linkedin.com/in/darawsheh/"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Islam Darawsheh"
+  },
+  "mainEntityOfPage": "https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/",
+  "keywords": [
+    ".NET",
+    "ASP.NET",
+    "IIS",
+    "Security",
+    "Windows Server"
+  ],
+  "url": "https://darawsheh.github.io/articles/nemesiis-iis-security-december-2026/",
+  "image": [
+    "https://darawsheh.github.io/assets/og/nemesiis-iis-security-december-2026.svg"
+  ],
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://darawsheh.github.io/articles/",
+    "name": "Islam Darawsheh Articles"
+  },
+  "wordCount": 2511,
+  "inLanguage": "en",
+  "timeRequired": "PT13M"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Islam Darawsheh home">ID</a>
+      <nav aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/islam-darawsheh/">Profile</a>
+        <a href="/articles/">Articles</a>
+        <a href="/#contact">Connect</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Change color theme">Theme</button>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <article class="article shell">
+      <header class="article-header">
+        <p class="eyebrow">.NET · ASP.NET · IIS · Security</p>
+        <h1>NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server</h1>
+        <p class="article-deck">Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.</p>
+        <div class="article-meta">
+          <span>By Islam Darawsheh</span>
+          <time datetime="2026-12-13">December 13, 2026</time>
+          <span>13 min read</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>Imagine that your team has migrated every application to .NET 10. Your dependencies are updated, your APIs require authentication, and your deployment pipeline reports no known vulnerable NuGet packages.</p>
+<p>Is your IIS server secure against the vulnerabilities disclosed this week?</p>
+<p>Not necessarily.</p>
+<p>On December 8, 2026, Microsoft released fixes for two vulnerabilities affecting the Windows web stack. Two days later, it issued an emergency Windows update for a third vulnerability. Microsoft has confirmed exploitation of NemesIIS and the newly disclosed IIS flaw. On December 12, Palo Alto Networks&#39; Unit 42 also reported observing NemesIIS used to deliver ransomware to an Exchange server. [1–3]</p>
+<p>The important lesson for .NET developers is that an application&#39;s target framework is only one part of its security boundary.</p>
+<h2>1. Three vulnerabilities, three different layers</h2>
+<table><thead><tr><th scope="col">Vulnerability</th><th scope="col">Affected component</th><th scope="col">CVSS</th><th scope="col">Impact</th></tr></thead><tbody><tr><td>CVE-2026-142748 (NemesIIS)</td><td>Classic ASP.NET / .NET Framework</td><td>9.8</td><td>Unauthenticated remote code execution</td></tr><tr><td>CVE-2026-145705 (IIS2Bleed)</td><td>Windows HTTP.sys</td><td>7.5</td><td>Information disclosure</td></tr><tr><td>CVE-2026-105519</td><td>IIS</td><td>8.1</td><td>Access restriction bypass, potentially leading to remote code execution</td></tr></tbody></table>
+<p>These scores are reported by CERT-EU. Microsoft rates the third vulnerability Critical despite its CVSS score of 8.1. The two scoring systems should not be confused. [1, 2]</p>
+<h3>NemesIIS: when the framework itself is vulnerable</h3>
+<p>Classic ASP.NET can generate and compile source code at runtime. NemesIIS compromises that process by allowing untrusted request data to influence generated source code. Successful exploitation can execute code under the application&#39;s security identity without a valid login. [3, 4]</p>
+<p>The affected component is the framework, not a particular controller or business feature. Even a default IIS installation with classic ASP.NET enabled can be exposed. Reviewing application source code alone is therefore insufficient.</p>
+<p>Affected supported framework versions include .NET Framework 3.5, 4.6.2 through 4.7.2, 4.8 and 4.8.1, depending on the operating system. This includes workloads such as Web Forms and ASP.NET MVC 5. Researchers also reported vulnerable older Windows Server releases for which the advisory did not list fixes. Check the applicable lifecycle and Extended Security Updates (ESU) eligibility; if no fix is available, restrict exposure while migrating to a supported configuration. [2, 3, 11]</p>
+<p>ASP.NET Core does not use the affected classic ASP.NET compilation pipeline. The installed .NET Framework and enabled IIS features matter more than an application’s target framework alone. That does not settle the other two.</p>
+<h3>IIS2Bleed: a vulnerability below the application</h3>
+<p>HTTP.sys is a Windows HTTP driver used by IIS and other web workloads. IIS2Bleed is a memory-boundary error associated with HTTP/2 and HTTP/3 file-range handling. In certain configurations, it can disclose cached data, potentially including application configuration and explicitly configured ASP.NET machine keys. [2, 5]</p>
+<p>A perfectly implemented authorization policy in C# cannot correct a memory-handling defect in an operating system component.</p>
+<h3>CVE-2026-105519: when the hosting layer weakens authorization</h3>
+<p>The December 10 advisory describes an IIS access-control flaw. Applications using classic Forms authentication or configuration-based URL authorization warrant particular attention. The outcome depends on deployment settings: protected functionality or information may become accessible, and code execution is possible in some cases. Microsoft also identifies a denial-of-service risk regardless of authentication method. [1]</p>
+<p>This is not evidence that every ASP.NET Core application has an authentication bypass. It is a reason to assess the host as well as the application. As of December 13, active exploitation is confirmed for NemesIIS and CVE-2026-105519; this article does not claim confirmed exploitation of IIS2Bleed. [1–3]</p>
+<h2>2. Does upgrading to .NET 10 or .NET 11 protect you?</h2>
+<p>The answer depends on the request path.</p>
+<pre><code class="language-text">Classic ASP.NET on IIS
+Client -&gt; HTTP.sys -&gt; IIS -&gt; System.Web / .NET Framework
+
+ASP.NET Core on IIS (in-process)
+Client -&gt; HTTP.sys -&gt; IIS / ASP.NET Core Module -&gt; ASP.NET Core
+
+ASP.NET Core on IIS (out-of-process)
+Client -&gt; HTTP.sys -&gt; IIS / ASP.NET Core Module -&gt; Kestrel -&gt; ASP.NET Core
+
+ASP.NET Core using Kestrel directly
+Client -&gt; Kestrel -&gt; ASP.NET Core</code></pre>
+<p>The diagrams are simplified and omit optional reverse proxies and load balancers. [6]</p>
+<table><thead><tr><th scope="col">Deployment</th><th scope="col">Security implication</th></tr></thead><tbody><tr><td>Web Forms or MVC 5 on IIS</td><td>Assess all three vulnerabilities and applicable updates.</td></tr><tr><td>ASP.NET Core on IIS</td><td>NemesIIS does not affect Core itself; assess Windows/IIS exposure and any installed classic ASP.NET components.</td></tr><tr><td>ASP.NET Core with HTTP.sys</td><td>Assess the applicable HTTP.sys vulnerability even without IIS.</td></tr><tr><td>Standalone Kestrel</td><td>These specific IIS/HTTP.sys/classic ASP.NET paths are absent if those components are not otherwise involved.</td></tr><tr><td>Kestrel on Linux behind Nginx or Caddy</td><td>The affected Windows components are absent from this request path; maintain the Linux, proxy and .NET security updates independently.</td></tr></tbody></table>
+<p>Switching IIS hosting from in-process to out-of-process does not remove IIS from the architecture. Neither does publishing a self-contained .NET application.</p>
+<p>A modern application can also share a server with legacy workloads. A vulnerable neighboring application can create host-level risk even when the modern application is not directly susceptible to NemesIIS.</p>
+<h2>3. The patching mistake to avoid</h2>
+<p>The two required update tracks are separate. Microsoft&#39;s December 10 Windows cumulative update incorporates the December 8 Windows update, including the IIS2Bleed fix, but not the December 8 .NET Framework security update. [1, 5]</p>
+<table><thead><tr><th scope="col">Update</th><th scope="col">Addresses</th></tr></thead><tbody><tr><td>December 8 .NET Framework security update</td><td>CVE-2026-142748</td></tr><tr><td>December 10 Windows out-of-band cumulative update</td><td>CVE-2026-105519 and the earlier Windows fix for CVE-2026-145705</td></tr></tbody></table>
+<p>Apply both where applicable, and reboot the server. Merely recycling an application pool or restarting IIS is insufficient. Microsoft&#39;s guidance permits one reboot after both packages are installed; follow the relevant release notes for Hotpatch systems. [1]</p>
+<p>A WAF, IP restrictions or network isolation can reduce exposure while updates are being deployed, but they are not substitutes for the applicable security fixes. [1, 4]</p>
+<p>There is no universal KB number for every deployment. Use the Security Update Guide to map the installed Windows release, build and framework to the appropriate package or a verified superseding update.</p>
+<h2>4. How to check whether your server is affected</h2>
+<p>Distinguish three questions: Is the installed product affected? Is the applicable security fix missing or inactive? Is there evidence of previous exploitation? Patch verification answers the second question, not the third.</p>
+<p>Microsoft recommends using Microsoft Defender Vulnerability Management or your existing approved update-management tools to verify deployment. [1] Other security assessment tools may assist, but use only tools approved by your organization. Microsoft Defender Vulnerability Management findings indicate missing updates, not proof that the configuration is exploitable or that an attack succeeded. [11] There is no need to download an unfamiliar script to perform the initial inventory.</p>
+<h3>Step 1 — Identify the operating system and last restart</h3>
+<p>Run the following built-in commands in an elevated 64-bit Windows PowerShell session (on 64-bit Windows) on the machine being assessed. They query local system information without changing security configuration or sending test requests to applications.</p>
+<pre><code class="language-powershell">Get-CimInstance Win32_OperatingSystem |
+    Select-Object Caption, Version, BuildNumber, LastBootUpTime
+
+Get-ItemProperty &#39;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#39; |
+    Select-Object DisplayVersion, CurrentBuild, UBR</code></pre>
+<p>The full Windows build (including the update build revision, UBR) helps identify the applicable Windows cumulative update. The last boot time helps verify whether the required restart occurred after installation.</p>
+<h3>Step 2 — Inventory IIS and .NET Framework</h3>
+<pre><code class="language-powershell">Get-WindowsOptionalFeature -Online |
+    Where-Object { $_.FeatureName -match &#39;^(IIS-|NetFx3$|NetFx4)&#39; } |
+    Select-Object FeatureName, State
+
+$framework = &#39;HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP&#39;
+Get-ItemProperty &quot;$framework\v4\Full&quot; -ErrorAction SilentlyContinue |
+    Select-Object Release, Version
+Get-ItemProperty &quot;$framework\v3.5&quot; -ErrorAction SilentlyContinue |
+    Select-Object Install, Version, SP</code></pre>
+<p>The .NET Framework release value identifies the installed framework family, not its security patch status. A registry entry alone does not prove that its corresponding Windows feature is enabled; cross-check the feature state. <code>dotnet --list-runtimes</code> reports modern .NET runtimes and cannot establish the patch status of classic .NET Framework. Microsoft documents how to interpret it. [9] Also review IIS sites, application pools, authentication settings, legacy handlers, and other HTTP.sys workloads. A missing IIS role alone does not rule out exposure through HTTP.sys or IIS Express. An application pool configured as No Managed Code does not establish that classic ASP.NET is absent elsewhere on the host.</p>
+<h3>Step 3 — Check both update tracks independently</h3>
+<pre><code class="language-powershell">Get-HotFix |
+    Sort-Object InstalledOn -Descending |
+    Select-Object HotFixID, InstalledOn
+
+Get-WindowsPackage -Online |
+    Where-Object { $_.PackageState -in &#39;Installed&#39;, &#39;InstallPending&#39; } |
+    Select-Object PackageName, PackageState, InstallTime</code></pre>
+<p>These are inventory commands, not vulnerability scanners. <code>Get-HotFix</code> does not list every update, and DISM package names may require additional interpretation. Use the official .NET Framework update inventory guidance as well. [9, 10]</p>
+<p>Examples of the December 10 Windows packages listed by Microsoft are:</p>
+<table><thead><tr><th scope="col">Operating system</th><th scope="col">Windows update</th></tr></thead><tbody><tr><td>Windows Server 2022 (including Hotpatch)</td><td>KB5143584</td></tr><tr><td>Windows Server 2025 (standard)</td><td>KB5143580</td></tr><tr><td>Windows Server 2025 (Hotpatch)</td><td>KB5143588</td></tr><tr><td>Windows 11 24H2 / 25H2 / 26H2 (standard)</td><td>KB5143579</td></tr><tr><td>Windows 11 26H1</td><td>KB5143578</td></tr><tr><td>Windows 10 21H2 / 22H2</td><td>KB5143583</td></tr></tbody></table>
+<p>On December 11, Microsoft also issued the cumulative Windows 11 update <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5143899-windows-11-24h2-25h2-26h2-update">KB5143899</a> for versions 24H2, 25H2 and 26H2, addressing a Bluetooth issue. Do not require the older December 10 KB to appear in the inventory if an applicable superseding cumulative update has been verified. [12]</p>
+<p>This is a partial list, not a universal detection matrix. Check the Microsoft Security Update Guide for the exact operating system, servicing channel, and framework combination. A later applicable superseding update may already contain the fix. [1, 5]</p>
+<h3>Worked example — Windows Server 2022 with .NET Framework 4.8</h3>
+<p>For this specific configuration, Microsoft documents the December 8 .NET Framework 3.5/4.8 update <a href="https://support.microsoft.com/en-us/servicing/dotnetframework/microsoft-server/2022/2026/12/december-8-2026-5137287">KB5137287</a> and the December 10 Windows update <a href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update">KB5143584</a> (OS build 20348.6019). [13]</p>
+<p>Verify both servicing tracks, or applicable superseding packages, and the required reboot. The Windows build alone cannot establish that the .NET Framework fix was installed. This example is based on Microsoft release notes, not a lab test.</p>
+<h3>Step 4 — Interpret the evidence</h3>
+<table><thead><tr><th scope="col">CVE</th><th scope="col">What to verify</th></tr></thead><tbody><tr><td>CVE-2026-142748</td><td>Applicable December 8 .NET Framework fix or verified superseding update; assess classic ASP.NET exposure.</td></tr><tr><td>CVE-2026-145705</td><td>Applicable Windows fix for HTTP.sys; assess HTTP.sys workloads even without IIS.</td></tr><tr><td>CVE-2026-105519</td><td>Applicable December 10 Windows fix or verified superseding update; check IIS Express separately using the relevant Visual Studio guidance.</td></tr></tbody></table>
+<p>For each CVE, record one of four outcomes: <strong>Not applicable</strong>, <strong>Patch verified</strong>, <strong>Action required</strong>, or <strong>Unknown — investigate</strong>. Mark a patch verified only after confirming the correct applicable fix and required restart (or the applicable Hotpatch servicing guidance). Missing inventory, unavailable fixes, or an unrecognized servicing package must not be treated as proof of protection.</p>
+<h3>Step 5 — Check configuration and developer workstations</h3>
+<p>AWS&#39;s December 11 bulletin warns that legacy compatibility opt-outs can undermine the .NET Framework remediation. Review effective application and machine configuration and the relevant AppContext settings with your administrators. If an opt-out is found, follow vendor guidance and validate any configuration changes through your approved change process. Do not assume an installed update alone proves that the intended protections are active. [14]</p>
+<p>Microsoft also lists IIS Express bundled with certain Visual Studio releases as affected by CVE-2026-105519. Check developer workstations and build or test hosts against the affected Visual Studio versions in the Security Update Guide. Do not expose IIS Express to the public internet. [1]</p>
+<p>Do not run public proof-of-concept exploits against production systems to verify patch status. The commands above are illustrative inventory examples, not a validated automated CVE detector; they have not been execution-tested on Windows Server for this article.</p>
+<h2>5. Patching is not incident response</h2>
+<p>If compromise is suspected, isolate affected systems according to your incident-response process and preserve evidence. Investigate IIS logs, endpoint telemetry, unexpected worker-process activity, configuration changes and outbound connections. Microsoft’s December 11 threat-intelligence report provides Defender detection and investigation guidance for NemesIIS and CVE-2026-105519. Prioritize previously unpatched internet-facing systems for compromise assessment even after updates are applied. [11] Absence of an alert is not evidence of absence of compromise.</p>
+<p>Assess whether machine keys, connection strings, certificates or service credentials were exposed. Microsoft advises treating ASP.NET machine keys as exposed if exploitation of CVE-2026-105519 is suspected on a classic ASP.NET server. Replace potentially compromised secrets in coordination with containment and remediation. [11] In a web farm, coordinate new machine keys across participating nodes; rotation may invalidate sessions or make previously protected data unreadable. [7]</p>
+<p>A patched server can still contain persistence installed before patching. If investigation confirms compromise, follow your recovery process, including rebuilding from trusted media when necessary.</p>
+<h2>6. What about air-gapped environments?</h2>
+<p>Network isolation reduces exposure, but an internal IIS server may still receive requests from compromised endpoints or other trusted systems.</p>
+<p>For disconnected environments, use an approved offline update workflow: identify the applicable packages, acquire them from the Microsoft Update Catalog on an authorized connected system, verify provenance and signatures, transfer through the approved security boundary, test, deploy, reboot and record compliance. Offline scanning and internal WSUS infrastructure can support the process. [8]</p>
+<p>Prioritize critical systems according to actual reachability, sensitivity and operational impact. A disconnected network is not a reason to defer security maintenance indefinitely.</p>
+<h2>Final thoughts</h2>
+<p>Migrating from .NET Framework to modern .NET is a valuable way to retire legacy dependencies. But it does not automatically modernize Windows, IIS, HTTP.sys or the rest of the hosting stack.</p>
+<p>The December 2026 vulnerabilities illustrate why application security must extend beyond the code repository. Keep a complete dependency inventory, including operating system components, and make host patch verification part of deployment and incident response.</p>
+<p><strong>Your application can be fully updated while the infrastructure hosting it remains vulnerable. Secure both.</strong></p>
+<h2>References</h2>
+<ol><li><a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">Microsoft MSRC — December 10 out-of-band IIS security update guidance</a></li><li><a href="https://cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU — Security Advisory 2026-024</a></li><li><a href="https://origin-unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/">Unit 42 — NemesIIS threat brief, updated December 12</a></li><li><a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Microsoft Azure Network Security — NemesIIS update and WAF guidance</a></li><li>Microsoft Security Update Guide: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">CVE-2026-145705</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">CVE-2026-105519</a></li><li><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/">Microsoft Learn — Web server implementations in ASP.NET Core</a></li><li><a href="https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/">Microsoft Security Blog — Attacks using disclosed ASP.NET machine keys</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/wua_sdk/using-wua-to-scan-for-updates-offline">Microsoft Learn — Offline update scanning</a> and <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/manage/wsus-and-the-catalog-site">WSUS and Microsoft Update Catalog</a></li><li>Microsoft Learn — <a href="https://learn.microsoft.com/en-us/dotnet/framework/install/how-to-determine-which-versions-are-installed">Determine installed .NET Framework versions</a> and <a href="https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-net-framework-updates-are-installed">Identify installed .NET Framework security updates</a></li><li>Microsoft Learn — <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix">Get-HotFix</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/dism/get-windowspackage">Get-WindowsPackage</a>, and <a href="https://learn.microsoft.com/en-us/powershell/module/dism/get-windowsoptionalfeature">Get-WindowsOptionalFeature</a></li><li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog — Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance (December 11)</a></li><li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5143899-windows-11-24h2-25h2-26h2-update">Microsoft Support — December 11 Windows 11 cumulative update KB5143899</a></li><li>Microsoft Support — Windows Server 2022: <a href="https://support.microsoft.com/en-us/servicing/dotnetframework/microsoft-server/2022/2026/12/december-8-2026-5137287">.NET Framework 3.5 and 4.8 update KB5137287</a> and <a href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update">Windows update KB5143584</a></li><li><a href="https://aws.amazon.com/security/security-bulletins/2026-212-aws/">AWS Security Bulletin 2026-212 — Microsoft IIS and .NET Framework vulnerabilities (December 11)</a></li></ol>
+<p><em>Security information is current as of December 13, 2026. Consult the vendor advisories for subsequent changes.</em></p>
+      </div>
+
+      <section class="related-articles" aria-labelledby="related-articles-title">
+        <p class="eyebrow">Continue reading</p>
+        <h2 id="related-articles-title">Related articles</h2>
+        <ul>
+          <li><a href="/articles/you-patched-the-server-did-you-patch-your-dotnet-app/">You Patched the Server. Did You Patch Your .NET App?</a><span>Verify the runtime that actually executes your application.</span></li>
+          <li><a href="/articles/aspnet-core-rate-limiting-noisy-client/">One Noisy Client Can Slow Everyone Down—Fix Your ASP.NET Core Rate Limiting</a><span>Protect availability at the application layer.</span></li>
+        </ul>
+      </section>
+
+      <section class="comments" aria-labelledby="comments-title">
+        <p class="eyebrow">Discussion</p>
+        <h2 id="comments-title">Comments and reactions</h2>
+        <p class="comments-intro">How does your team verify both application and host security updates? Share your approach without posting sensitive infrastructure details.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="Darawsheh/darawsheh.github.io"
+                data-repo-id="R_kgDOTv89MQ"
+                data-category="Announcements"
+                data-category-id="DIC_kwDOTv89Mc4DC0Gm"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="preferred_color_scheme"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+      </section>
+
+
+      <footer class="article-footer">
+        <div>
+          <p class="eyebrow">About the author</p>
+          <h2>Islam Darawsheh</h2>
+          <p>Software Architect and Technical Lead focused on enterprise .NET, secure systems, SaaS platforms, integration-heavy solutions, and maintainable software delivery.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/articles/">More articles</a>
+          <a class="button" href="https://www.linkedin.com/in/darawsheh/">LinkedIn</a>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><p>© <span id="year"></span> Islam Darawsheh. Professional information only.</p></div>
+  </footer>
+  <script src="../../assets/script.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c49bf167d60b425c9686b4c56244eae8"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+
