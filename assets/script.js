@@ -29,6 +29,12 @@
 
   const articles = [
     {
+      slug: "nemesiis-iis-security-december-2026",
+      title: "NemesIIS: Why Upgrading to Modern .NET Is Not Enough to Secure Your IIS Server",
+      description: "Three December 2026 vulnerabilities in classic ASP.NET, HTTP.sys and IIS: affected deployments, security updates, practical patch verification and incident response.",
+      published: "2026-12-13"
+    },
+    {
       slug: "sql-server-views-dont-cache-data",
       title: "SQL Server Views Don't Cache Data — So When Are They Actually Faster?",
       description: "Regular vs. indexed SQL Server views, computed columns, NVARCHAR parsing, release history, and an honest benchmark design for SQL Server 2025 and 2022.",
